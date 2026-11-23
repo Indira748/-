@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<title>Видео қабаттары</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* Әр section — видеоның бір бөлігіне арналған мөлдір қабат (1080x1920). */
+:root{--navy:#0B1F3A;--yellow:#FFD23F;--green:#22C873;--red:#E5484D}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:transparent;font-family:'Montserrat',sans-serif;display:flex;flex-wrap:wrap;gap:20px}
+.frame{position:relative;width:1080px;height:1920px;overflow:hidden;flex:none}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,31,58,.35) 0%,rgba(11,31,58,0) 14%,rgba(11,31,58,0) 50%,rgba(11,31,58,.8) 66%,rgba(11,31,58,.96) 80%)}
+.badge{position:absolute;top:240px;left:60px;display:flex;gap:14px}
+.badge div{background:var(--navy);color:#fff;border-radius:999px;padding:16px 26px;font-weight:800;font-size:28px;display:flex;align-items:center;gap:12px}
+.badge div:nth-child(2){background:var(--yellow);color:var(--navy)}
+.badge i{width:14px;height:14px;border-radius:50%;background:var(--green)}
+.sub{position:absolute;left:60px;right:60px;top:1230px;color:#fff;font-weight:900;font-size:76px;line-height:1.08;letter-spacing:-1px}
+.sub.sm{font-size:62px}
+.hl{color:var(--yellow)}
+.chips{position:absolute;left:60px;right:60px;top:1560px;display:flex;flex-wrap:wrap;gap:14px}
+.chips div{background:#fff;color:var(--navy);border-radius:18px;padding:16px 22px;font-size:30px;font-weight:800}
+.chips i{font-style:normal;color:var(--green);margin-right:8px}
+/* соңғы кадр */
+#v6 .panel{position:absolute;left:40px;right:40px;top:1000px;background:var(--navy);border-radius:44px;padding:50px 46px;color:#fff;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+#v6 h2{font-size:64px;font-weight:900;line-height:1.05}
+#v6 ul{list-style:none;margin:30px 0 36px;display:flex;flex-direction:column;gap:16px}
+#v6 li{font-size:36px;font-weight:700;display:flex;gap:16px;align-items:center}
+#v6 li i{flex:none;width:46px;height:46px;border-radius:50%;background:var(--green);display:grid;place-items:center;font-style:normal;font-size:28px;color:#fff}
+#v6 .btn{height:118px;border-radius:28px;background:var(--yellow);color:var(--navy);font-weight:900;font-size:42px;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 0 #C99A00}
+#v6 .disc{margin-top:30px;font-size:21px;opacity:.7;text-align:center;font-weight:500}
+</style>
+</head>
+<body>
+<section class="frame ov" id="v1"><div class="shade"></div>
+  <div class="badge"><div><i></i>ҚАРЖЫЛЫҚ КӨМЕК</div></div>
+  <div class="sub">Ақша керек, бірақ банк <span class="hl">кредит бермей</span> жатыр ма?</div>
+</section>
+<section class="frame ov" id="v2"><div class="shade"></div>
+  <div class="badge"><div><i></i>ҚАРЖЫЛЫҚ КӨМЕК</div></div>
+  <div class="sub">Бірнеше банктен <span class="hl">бас тарту</span> алдыңыз ба?</div>
+</section>
+<section class="frame ov" id="v3"><div class="shade"></div>
+  <div class="badge"><div><i></i>ҚАРЖЫЛЫҚ КӨМЕК</div></div>
+  <div class="sub"><span class="hl">Кредит тарихыңызда</span> қиындық бар ма?</div>
+</section>
+<section class="frame ov" id="v4"><div class="shade"></div>
+  <div class="badge"><div><i></i>ҚАРЖЫЛЫҚ КӨМЕК</div></div>
+  <div class="sub sm">Уайымдамаңыз! Жағдайыңызды <span class="hl">жеке қарастырып</span>, қолайлы жолын табуға көмектесеміз</div>
+</section>
+<section class="frame ov" id="v5"><div class="shade"></div>
+  <div class="badge"><div><i></i>ҚАРЖЫЛЫҚ КӨМЕК</div><div>ТЕГІН КЕҢЕС</div></div>
+  <div class="sub sm">Қазір <span class="hl">өтінім қалдырып</span>, мүмкіндігіңізді біліңіз</div>
+  <div class="chips"><div><i>✓</i>Тегін консультация</div><div><i>✓</i>Тарихты талдау</div><div><i>✓</i>Құпиялылық</div></div>
+</section>
+<section class="frame ov" id="v6">
+  <div class="badge"><div><i></i>ҚАРЖЫЛЫҚ КӨМЕК</div><div>ТЕГІН КЕҢЕС</div></div>
+  <div class="panel">
+    <h2>Банк бас тартса да — <span class="hl">шешім іздейміз</span></h2>
+    <ul>
+      <li><i>✓</i>Консультация — тегін</li>
+      <li><i>✓</i>Кредит тарихын тегін талдау</li>
+      <li><i>✓</i>Жағдайыңызға қарай жеке шешім</li>
+    </ul>
+    <div class="btn">Төмендегі сілтемені басыңыз ↓</div>
+    <div class="disc">Біз банк емеспіз. Несие беру туралы шешімді қаржы ұйымы қабылдайды.</div>
+  </div>
+</section>
+</body>
+</html>
