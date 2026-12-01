@@ -162,14 +162,14 @@ $('steps').innerHTML=STAGES.map((s,i)=>`<div class="st"><b>0${i+1}</b><span><em 
 
 /* ---------- text layers ---------- */
 const META={
- what:{kick:'Құрылымы',ttl:'Имплант неден<br>тұрады?',desc:'Жоғалған тістің түбірін алмастыратын титан бұранда және оның үстіндегі жасанды тәж.',chips:['Титан түбір','Абатмент','Тәж']},
- diag:{num:'01',kick:'Кезең',ttl:'Кеңес және<br>диагностика',desc:'Компьютерлік томография мен үш өлшемді жоспарлау имплантың дәл орнын анықтайды.',chips:['КТ / 3D сурет','Сүйек тығыздығы','Дәл жоспар']},
- prep:{num:'02',kick:'Кезең',ttl:'Дайындық',desc:'Зақымдалған тіс жұлынады, сүйек жеткіліксіз болса — қалпына келтіріледі.',chips:['Тіс жұлу','Сүйек егу','Синус-лифтинг']},
- surgery:{num:'03',kick:'Кезең',ttl:'Имплантты<br>орнату',desc:'Жергілікті анестезиямен сүйекте арна дайындалып, имплант бұралып орнатылады.',chips:['Анестезия','30–60 минут','Ауырсынусыз']},
- osseo:{num:'04',kick:'Кезең',ttl:'Остео&shy;интеграция',desc:'Сүйек титанмен біте қайнасып, имплант табиғи түбір сияқты берік бекиді.',chips:['3–6 ай','Сүйекпен бітісу','Уақытша тәж']},
- abut:{num:'05',kick:'Кезең',ttl:'Қалыптастырғыш<br>және абатмент',desc:'Қызыл иек әдемі пішінге келтіріліп, имплантқа абатмент бекітіледі.',chips:['1–2 апта','Қызыл иек пішіні','Абатмент']},
- crown:{num:'06',kick:'Кезең',ttl:'Тұрақты тәж',desc:'Цифрлық скан бойынша жасалған тәж табиғи тістің түсіне сәйкестендіріледі.',chips:['Цифрлық скан','Цирконий / керамика','Табиғи түс']},
- care:{kick:'Күтім',ttl:'Имплантты<br>қалай күту керек?',desc:'Дұрыс күтімде имплант жиырма жылдан астам қызмет етеді.',chips:['20+ жыл']},
+ what:{kick:'Имплант деген не?',ttl:'Имплант неден<br>тұрады?',desc:'Сүйекке бекітілетін кішкентай титан бұранда және оның үстіндегі жаңа тіс.',chips:['Титан бұранда','Тірек','Жаңа тіс']},
+ diag:{num:'01',kick:'Кезең',ttl:'Тексеру',desc:'Арнайы рентген сүйектің жеткілікті екенін көрсетеді, бұранданың орны алдын ала белгіленеді.',chips:['Рентген','Сүйекті тексеру','Дәл орны']},
+ prep:{num:'02',kick:'Кезең',ttl:'Дайындық',desc:'Ауырған тіс алынады, сүйек жұқа болса — толтырылып, қалыңдатылады.',chips:['Тісті алу','Сүйекті толтыру']},
+ surgery:{num:'03',kick:'Кезең',ttl:'Бұранданы<br>қою',desc:'Тіс жансыздандырылады, сүйекте кішкентай тесік жасалып, бұранда бұрап кіргізіледі.',chips:['Ауырмайды','30–60 минут']},
+ osseo:{num:'04',kick:'Кезең',ttl:'Бітуін<br>күту',desc:'Сүйек бұранданы қоршап, оны мықтап ұстап алады.',chips:['3–6 ай','Уақытша тіс']},
+ abut:{num:'05',kick:'Кезең',ttl:'Қызыл иекті<br>дайындау',desc:'Кішкентай қақпақ қызыл иекке әдемі пішін береді, кейін тірек бекітіледі.',chips:['1–2 апта','Қақпақ','Тірек']},
+ crown:{num:'06',kick:'Кезең',ttl:'Жаңа тіс',desc:'Өлшеміңізге қарап, өз тісіңіздің түсіндей тіс жасалады.',chips:['Өлшем алу','Табиғи түс']},
+ care:{kick:'Күтім',ttl:'Жаңа тісті<br>қалай күту керек?',desc:'Дұрыс күтсеңіз, ол жиырма жылдан астам қызмет етеді.',chips:['20+ жыл']},
 };
 let th='';
 for(const k in META){const m=META[k];
@@ -185,7 +185,7 @@ const ic={
  floss:`<svg viewBox="0 0 84 84" fill="none" stroke="#3FA58E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M42 10c-10 0-16 7-16 16 0 6 2 9 2 14 0 8-4 14-4 22 0 6 3 10 6 10 5 0 5-12 12-12s7 12 12 12c3 0 6-4 6-10 0-8-4-14-4-22 0-5 2-8 2-14 0-9-6-16-16-16z"/><path d="M14 30 Q42 46 70 30"/></svg>`,
  smoke:`<svg viewBox="0 0 84 84" fill="none" stroke="#3FA58E" stroke-width="3.2" stroke-linecap="round"><circle cx="42" cy="42" r="30"/><path d="M21 21 L63 63"/><rect x="20" y="40" width="44" height="8" rx="2"/></svg>`,
  cal:`<svg viewBox="0 0 84 84" fill="none" stroke="#3FA58E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="18" width="60" height="54" rx="10"/><path d="M12 34h60M28 10v14M56 10v14"/><path d="M32 52l7 7 14-14"/></svg>`};
-const CARE=[['brush','Күніне 2 рет','Жұмсақ щеткамен мұқият тазалаңыз'],['floss','Ирригатор','Тіс жібі мен ирригатор қолданыңыз'],['smoke','Темекісіз','Темекі сүйектің бітісуіне кедергі'],['cal','6 айда 1 рет','Стоматологқа жүйелі тексеру']];
+const CARE=[['brush','Күніне 2 рет','Жұмсақ щеткамен мұқият тазалаңыз'],['floss','Тіс жібі','Тіс арасын жіппен тазартыңыз'],['smoke','Темекісіз','Темекі сүйектің бітуіне кедергі'],['cal','6 айда 1 рет','Дәрігерге көрініп тұрыңыз']];
 $('careGrid').innerHTML=CARE.map((c,i)=>`<div class="cc" id="cc${i}">${ic[c[0]]}<div><h3>${c[1]}</h3><p>${c[2]}</p></div></div>`).join('');
 
 /* ---------- WHAT svg ---------- */
@@ -203,9 +203,9 @@ function drawWhat(lt,dur,t){
   // labels
   const la=(1-asm);
   const L=(y,x0,title,sub,k)=>{const o=ap(k)*la;return `<g opacity="${o}"><circle cx="${x0}" cy="${y}" r="6" fill="#3FA58E"/><path d="M${x0},${y} L${560},${y}" stroke="#3FA58E" stroke-width="1.6" stroke-dasharray="${(220*eo(seg(t,SC.what.start+1+k*.5,SC.what.start+2+k*.5))).toFixed(1)} 400"/><text x="575" y="${y-4}" class="lbl" style="font-size:24px">${title}</text><text x="575" y="${y+24}" class="lbls" style="font-size:18px">${sub}</text></g>`};
-  s+=L(cT+90,cx+130,'Тәж','керамика · цирконий',0);
-  s+=L(aT+35,cx+44,'Абатмент','жалғастырғыш бөлік',1);
-  s+=L(iT+130,cx+60,'Имплант','титан «түбір»',2);
+  s+=L(cT+90,cx+130,'Жаңа тіс','керамика · цирконий',0);
+  s+=L(aT+35,cx+44,'Тірек','тісті ұстап тұрады',1);
+  s+=L(iT+130,cx+60,'Имплант','титан бұранда',2);
   // assembled badge
   const b=eo(seg(t,S('what',2)+1.6,S('what',2)+2.4));
   s+=`<g opacity="${b}" transform="translate(${560},${420+(1-b)*20})"><rect width="240" height="56" rx="28" fill="#123B3A"/><text x="120" y="36" text-anchor="middle" style="font:600 21px Inter;fill:#fff">Біртұтас жүйе</text></g>`;
@@ -214,7 +214,7 @@ function drawWhat(lt,dur,t){
 
 /* ---------- DIAG svg ---------- */
 function drawDiag(t){
-  const st=SC.diag.start, scanP=io(seg(t,S('diag',1),E('diag',1)+.5)), plan=eo(seg(t,S('diag',2)+.3,S('diag',2)+2.2)), meas=eo(seg(t,S('diag',2)+2,S('diag',2)+3.5));
+  const st=SC.diag.start, scanP=io(seg(t,S('diag',0)+1,E('diag',1))), plan=eo(seg(t,S('diag',2)+.3,S('diag',2)+2.2)), meas=eo(seg(t,S('diag',2)+2,S('diag',2)+3.5));
   let s=defs;
   // grid
   let g='';for(let x=40;x<880;x+=40)g+=`M${x},0V770 `;for(let y=30;y<770;y+=40)g+=`M0,${y}H880 `;
@@ -239,7 +239,7 @@ function drawDiag(t){
    <path d="M520,650 L560,700" stroke="#F4B26B" stroke-width="1.6"/><text x="566" y="722" fill="#F4B26B" style="font:500 18px Inter">нерв өзегі · қауіпсіз қашықтық</text></g>`;
   // HUD
   const hud=eo(seg(t,st+.3,st+1.5));
-  s+=`<g opacity="${hud}" style="font:500 16px Inter;letter-spacing:.15em" fill="#7FF0D5"><text x="40" y="54">CBCT · 3D</text><text x="840" y="54" text-anchor="end">${scanP<1?'СКАНЕРЛЕУ '+Math.round(scanP*100)+'%':'ЖОСПАР ДАЙЫН'}</text>
+  s+=`<g opacity="${hud}" style="font:500 16px Inter;letter-spacing:.15em" fill="#7FF0D5"><text x="40" y="54">CBCT · 3D</text><text x="840" y="54" text-anchor="end">${scanP<1?'РЕНТГЕН '+Math.round(scanP*100)+'%':'ЖОСПАР ДАЙЫН'}</text>
    <path d="M30,30 h28 M30,30 v28 M850,30 h-28 M850,30 v28 M30,740 h28 M30,740 v-28 M850,740 h-28 M850,740 v-28" stroke="#7FF0D5" stroke-width="2" fill="none"/></g>`;
   $('diagSvg').innerHTML=s;
 }
@@ -253,13 +253,13 @@ function drawJaw(t){
   const cx=440;let s=defs;
   // ----- timings
   const ext=io(seg(t,S('prep',1)+.3,S('prep',1)+2.4));              // extraction
-  const graft=seg(t,S('prep',2)+.2,E('prep',2)+.6);                   // graft fill
-  const healed=io(seg(t,E('prep',2)+.2,SC.prep.end));                 // socket heal
-  const open1=io(seg(t,S('surgery',1),S('surgery',1)+.8));
-  const d1=S('surgery',1)+.9, dE=E('surgery',1)+.3, dd=(dE-d1)/3;
-  const ins=io(seg(t,S('surgery',2),S('surgery',2)+2.6));
-  const close1=io(seg(t,S('surgery',2)+2.6,S('surgery',2)+3.6));
-  const sut=eo(seg(t,S('surgery',2)+3.4,S('surgery',2)+4.4));
+  const graft=seg(t,S('prep',2)+.1,E('prep',2)-.6);                   // graft fill
+  const healed=io(seg(t,E('prep',2)-.6,E('prep',2)+1.0));                 // socket heal
+  const open1=io(seg(t,S('surgery',0)+1.5,S('surgery',0)+2.5));
+  const d1=S('surgery',1)+.1, dE=S('surgery',1)+(E('surgery',1)-S('surgery',1))*.55, dd=(dE-d1)/3;
+  const ins=io(seg(t,dE+.4,E('surgery',1)+.3));
+  const close1=io(seg(t,S('surgery',2),S('surgery',2)+.9));
+  const sut=eo(seg(t,S('surgery',2)+.8,S('surgery',2)+1.8));
   const sutFade=1-seg(t,S('osseo',1)-.5,S('osseo',1)+1);
   const oss=seg(t,S('osseo',1),E('osseo',1)+.4);
   const temp=eo(seg(t,S('osseo',2),S('osseo',2)+1.5))*(1-seg(t,SC.osseo.end-.4,SC.osseo.end+.4));
@@ -355,17 +355,17 @@ function drawJaw(t){
   // ----- labels
   const tag=(x,y,txt,o,dark)=>o<=0?'':`<g opacity="${o}" transform="translate(${x},${y+(1-o)*10})"><rect x="0" y="0" width="${txt.length*11.5+44}" height="46" rx="23" fill="${dark?'#123B3A':'#fff'}" stroke="rgba(18,59,58,.08)"/><circle cx="22" cy="23" r="5" fill="#3FA58E"/><text x="36" y="30" style="font:600 19px Inter" fill="${dark?'#fff':'#123B3A'}">${txt}</text></g>`;
   const win=(a,b)=>eo(seg(t,a,a+.6))*(1-seg(t,b-.5,b));
-  s+=tag(40,40,'Зақымдалған тіс',win(SC.prep.start+.8,S('prep',1)+1.6));
-  s+=tag(40,40,'Сүйек егу',win(S('prep',2)+.3,SC.prep.end));
-  s+=tag(40,40,'Арна дайындау',win(d1,dE+.3));
-  s+=tag(40,40,'Имплант орнатылды',win(S('surgery',2)+2.4,SC.surgery.end));
-  s+=tag(560,690,'30–60 мин · ауырсынусыз',win(S('surgery',3),SC.surgery.end),true);
-  s+=tag(40,40,'Сүйекпен бітісу',win(S('osseo',1),S('osseo',2)+.2));
-  s+=tag(40,40,'Уақытша тәж',win(S('osseo',2)+.6,SC.osseo.end));
-  s+=tag(40,40,'Қалыптастырғыш',win(S('abut',1)+1.2,S('abut',2)+.6));
-  s+=tag(40,40,'Абатмент',win(S('abut',2)+1.8,SC.abut.end));
-  s+=tag(40,40,'Цифрлық скан',win(S('crown',1),S('crown',2)+.4));
-  s+=tag(40,40,'Тұрақты тәж',win(S('crown',2)+1.8,SC.crown.end));
+  s+=tag(40,40,'Ауырған тіс',win(SC.prep.start+.8,S('prep',1)+1.6));
+  s+=tag(40,40,'Сүйекті толтыру',win(S('prep',2)+.3,SC.prep.end));
+  s+=tag(40,40,'Тесік жасау',win(d1,dE+.3));
+  s+=tag(40,40,'Бұранда орнатылды',win(E('surgery',1)+.2,SC.surgery.end));
+  s+=tag(560,690,'30–60 мин · ауырмайды',win(S('surgery',3),SC.surgery.end),true);
+  s+=tag(40,40,'Сүйек бітуде',win(S('osseo',1),S('osseo',2)+.2));
+  s+=tag(40,40,'Уақытша тіс',win(S('osseo',2)+.6,SC.osseo.end));
+  s+=tag(40,40,'Қақпақ',win(S('abut',1)+1.2,S('abut',2)+.6));
+  s+=tag(40,40,'Тірек',win(S('abut',2)+1.8,SC.abut.end));
+  s+=tag(40,40,'Өлшем алу',win(S('crown',1),S('crown',2)+.4));
+  s+=tag(40,40,'Жаңа тіс',win(S('crown',2)+1.8,SC.crown.end));
   // osseo ring timer
   const ro=eo(seg(t,S('osseo',1)-.4,S('osseo',1)+.4))*(1-seg(t,SC.osseo.end-.6,SC.osseo.end));
   if(ro>0){const p=io(oss),R=56,C=2*Math.PI*R;s+=`<g opacity="${ro}" transform="translate(740,640)"><circle r="${R+22}" fill="#fff" filter="url(#sh)"/><circle r="${R}" fill="none" stroke="#E4ECEA" stroke-width="9"/><circle r="${R}" fill="none" stroke="#3FA58E" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C*p} ${C}" transform="rotate(-90)"/><text y="6" text-anchor="middle" style="font:600 30px 'Inter Display'" fill="#123B3A">${Math.round(p*6)}</text><text y="32" text-anchor="middle" style="font:500 15px Inter;letter-spacing:.12em" fill="#5E7472">АЙ</text></g>`}
@@ -413,7 +413,7 @@ function setTime(t){
   const vd=v('diag');$('C_diag').style.opacity=vd;$('C_diag').style.transform=`translateY(${(1-vd)*30}px)`;if(vd>0)drawDiag(t);
   const vj=vis(SC.prep.start,SC.crown.end,t);$('C_jaw').style.opacity=vj;$('C_jaw').style.transform=`translateY(${(1-vj)*30}px)`;if(vj>0)drawJaw(t);
   const vc=v('care');$('C_care').style.opacity=vc;
-  CARE.forEach((c,i)=>{const p=eo(seg(t,S('care',Math.min(i,3))+(i==0?0.2:0),S('care',Math.min(i,3))+1+(i==0?0.2:0)));const n=$('cc'+i);n.style.opacity=p;n.style.transform=`translateY(${(1-p)*30}px) scale(${.96+.04*p})`});
+  CARE.forEach((c,i)=>{const ct=[S('care',1)+.2,S('care',1)+3.2,S('care',2),S('care',3)][i];const p=eo(seg(t,ct,ct+1));const n=$('cc'+i);n.style.opacity=p;n.style.transform=`translateY(${(1-p)*30}px) scale(${.96+.04*p})`});
   // steps
   const sv=Math.max(...STAGES.map(v));$('top').querySelector('#steps').style.opacity=sv;
   STAGES.forEach((id,i)=>{const s=SC[id];$('pg'+i).style.transform=`scaleX(${cl((t-s.start)/(s.end-s.start))})`});
