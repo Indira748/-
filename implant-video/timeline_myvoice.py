@@ -1,6 +1,7 @@
 # Builds timeline.json for the user's own recording (times from Whisper, mapped onto the edited file)
-import json
-def m(t): return round(t-0.45 if t<44.62 else t-52.52+44.17,2)
+import json,sys
+F=float(sys.argv[1]) if len(sys.argv)>1 else 1.0  # speed-up factor
+def m(t): return round((t-0.45 if t<44.62 else t-52.52+44.17)/F,2)
 S=[("intro",[(0.83,6.66,"Тіс түсіп қалса немесе жұлынса, оның орнына жаңа тіс қалай қойылатынын қысқаша айтып берейін.")]),
  ("what",[(6.76,9.96,"Имплант дегеніміз – кішкентай титан бұранда."),(10.06,14.46,"Ол жақ сүйегіне бекітіліп, тістің түбірі сияқты жұмыс істейді."),(14.54,16.90,"Үстіне жасанды тіс кигізіледі."),(16.98,21.00,"Сырттай қарағанда ол өз тісіңізден еш айырмашылығы жоқ.")]),
  ("diag",[(21.00,25.64,"Ең алдымен дәрігер тісіңізді қарап, арнайы рентген түсіреді."),(26.20,29.84,"Сол рентгеннен сүйектің жеткілікті-жетпейтіні көрінеді."),(30.50,34.36,"Бұранданы қай жерге қою керегі алдын ала белгіленеді.")]),
@@ -16,7 +17,7 @@ for i,(sid,subs) in enumerate(S):
     st=0 if i==0 else round(m(subs[0][0])-0.35,2)
     TL.append({"id":sid,"start":st,"subs":[{"t0":m(a),"t1":m(b),"text":t} for a,b,t in subs]})
 for i in range(len(TL)-1): TL[i]["end"]=TL[i+1]["start"]
-TL[-1]["end"]=round(TL[-1]["subs"][-1]["t1"]+2.2,2)
+TL[-1]["end"]=round(TL[-1]["subs"][-1]["t1"]+2.0,2)
 json.dump(TL,open("timeline.json","w"),ensure_ascii=False,indent=1)
 open("timeline.js","w").write("window.TL="+json.dumps(TL,ensure_ascii=False)+";")
 for s in TL: print(s["id"],s["start"],s["end"])
