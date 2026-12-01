@@ -190,7 +190,7 @@ $('careGrid').innerHTML=CARE.map((c,i)=>`<div class="cc" id="cc${i}">${ic[c[0]]}
 
 /* ---------- WHAT svg ---------- */
 function drawWhat(lt,dur,t){
-  const asm=io(seg(t,E('what',1)+1.2,E('what',1)+3.2)); // assemble later
+  const asm=io(seg(t,S('what',2)+.2,S('what',2)+1.8)); // assemble later
   const ap=k=>eo(seg(t,SC.what.start+0.6+k*0.5,SC.what.start+1.6+k*0.5));
   const cx=360, fl=Math.sin(t*1.3)*6;
   const cT=70+asm*150+fl*(1-asm), aT=320+asm*58+fl*.6*(1-asm), iT=440-asm*20+fl*.3*(1-asm);
@@ -207,7 +207,7 @@ function drawWhat(lt,dur,t){
   s+=L(aT+35,cx+44,'Абатмент','жалғастырғыш бөлік',1);
   s+=L(iT+130,cx+60,'Имплант','титан «түбір»',2);
   // assembled badge
-  const b=eo(seg(t,E('what',1)+3,E('what',1)+4));
+  const b=eo(seg(t,S('what',2)+1.6,S('what',2)+2.4));
   s+=`<g opacity="${b}" transform="translate(${560},${420+(1-b)*20})"><rect width="240" height="56" rx="28" fill="#123B3A"/><text x="120" y="36" text-anchor="middle" style="font:600 21px Inter;fill:#fff">Біртұтас жүйе</text></g>`;
   $('whatSvg').innerHTML=s;
 }
@@ -255,8 +255,8 @@ function drawJaw(t){
   const ext=io(seg(t,S('prep',1)+.3,S('prep',1)+2.4));              // extraction
   const graft=seg(t,S('prep',2)+.2,E('prep',2)+.6);                   // graft fill
   const healed=io(seg(t,E('prep',2)+.2,SC.prep.end));                 // socket heal
-  const open1=io(seg(t,S('surgery',1)+.2,S('surgery',1)+1.4));
-  const d1=S('surgery',1)+1.5, dE=E('surgery',1)+.3, dd=(dE-d1)/3;
+  const open1=io(seg(t,S('surgery',1),S('surgery',1)+.8));
+  const d1=S('surgery',1)+.9, dE=E('surgery',1)+.3, dd=(dE-d1)/3;
   const ins=io(seg(t,S('surgery',2),S('surgery',2)+2.6));
   const close1=io(seg(t,S('surgery',2)+2.6,S('surgery',2)+3.6));
   const sut=eo(seg(t,S('surgery',2)+3.4,S('surgery',2)+4.4));
@@ -381,7 +381,7 @@ function toothArt(cx,cy,scale,t,expl){
 }
 function drawIntro(t){
   const lt=t-SC.intro.start;const a=eo(seg(lt,.3,1.8));const fl=Math.sin(t*1.2)*8;
-  $('introArt').innerHTML=defs+`<circle cx="260" cy="270" r="${190+6*Math.sin(t)}" fill="#fff" opacity=".55"/><circle cx="260" cy="270" r="230" fill="none" stroke="#3FA58E" stroke-opacity=".25" stroke-dasharray="2 9"/><g opacity="${a}" transform="translate(0,${fl+(1-a)*30})">${toothArt(260,220,1,t,io(seg(lt,1.5,4))*(1-io(seg(lt,5.5,7.5))))}</g>`;
+  $('introArt').innerHTML=defs+`<circle cx="260" cy="270" r="${190+6*Math.sin(t)}" fill="#fff" opacity=".55"/><circle cx="260" cy="270" r="230" fill="none" stroke="#3FA58E" stroke-opacity=".25" stroke-dasharray="2 9"/><g opacity="${a}" transform="translate(0,${fl+(1-a)*30})">${toothArt(260,220,1,t,io(seg(lt,1.2,3))*(1-io(seg(lt,3.6,5))))}</g>`;
   [['i_k',1.0],['i_t',1.3],['i_s',1.7]].forEach(([id,d])=>{const p=eo(seg(lt,d,d+1));$(id).style.opacity=p;$(id).style.transform=`translateY(${(1-p)*24}px)`});
   
 }
