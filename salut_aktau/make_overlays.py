@@ -42,13 +42,13 @@ def card(lines, y, name, panel=True):
 
 PH = '8 708 265 67 95'
 # 1-сахна: видео үстіндегі мәтіндер
-card([('АҚТАУДА', BLACK, 120, GOLD), ('САЛЮТ ІЗДЕП', BLACK, 110, WHITE), ('ЖҮРСІЗ БЕ?', BLACK, 110, WHITE)], 300, 't1')
+card([('ЖАҢА ЖЫЛҒА', BLACK, 120, GOLD), ('САЛЮТ', BLACK, 150, WHITE), ('Ақтауда іздеп жүрсіз бе?', BOLD, 62, WHITE)], 300, 't1')
 card([('САЛЮТТІҢ', BLACK, 110, WHITE), ('ТҮР-ТҮРІ БАР!', BLACK, 116, GOLD), ('кішкентайынан үлкеніне дейін', BOLD, 54, WHITE)], 300, 't2')
-card([('Той · Туған күн', BLACK, 92, WHITE), ('Жаңа жыл · Наурыз', BLACK, 92, WHITE), ('кез келген мерекеге', BOLD, 58, GOLD)], 300, 't3')
+card([('Жаңа жыл түні', BLACK, 100, WHITE), ('аспанды жарқыратыңыз', BLACK, 84, GOLD), ('отбасыңызбен бірге', BOLD, 58, WHITE)], 300, 't3')
 card([('ЖЕТКІЗУ', BLACK, 130, WHITE), ('ТЕГІН!', BLACK, 170, GOLD), ('Ақтау қаласы бойынша', BOLD, 60, WHITE)], 300, 't4')
 # 2-сахна: фото үстіндегі әдемі сөздер
-for i, (a, b) in enumerate([('Аспанды', 'түрлі түске бояңыз'), ('Әр залп —', 'бір қуаныш'),
-                            ('Мерекеңіз', 'есте қалсын'), ('Ең жарқын сәттер', 'сізбен бірге')]):
+for i, (a, b) in enumerate([('Жаңа жыл', 'жарқын басталсын'), ('Әр жарқыл —', 'бір қуаныш'),
+                            ('Жаңа жыл түні', 'есте қалсын'), ('Ең жарқын сәттер', 'сізбен бірге')]):
     card([(a, BLACK, 96, WHITE), (b, BLACK, 96, GOLD)], 230, f'p{i+1}')
 # Төменгі тұрақты жолақ (телефон)
 im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
@@ -60,9 +60,10 @@ im.save(f'{out}/bar.png')
 # Соңғы кадр
 im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
 def c(t, f, y, col, sw=4):
+    while f.getlength(t) > W - 120: f = font(f.path, f.size - 2)
     d.text(((W - f.getlength(t)) / 2, y), t, font=f, fill=col, stroke_width=sw, stroke_fill=(0, 0, 0))
-c('Мерекеңізді', font(BLACK, 100), 330, WHITE)
-c('жарқыратыңыз!', font(BLACK, 100), 450, GOLD)
+c('Жаңа жылды', font(BLACK, 110), 320, WHITE)
+c('салютпен қарсы алыңыз!', font(BLACK, 100), 450, GOLD)
 c('Салюттің түр-түрі бар', font(BOLD, 62), 640, WHITE, 3)
 d.rounded_rectangle([140, 790, W - 140, 960], radius=30, fill=(220, 30, 60))
 c('ЖЕТКІЗУ ТЕГІН', font(BLACK, 86), 825, WHITE, 0)
