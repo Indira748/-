@@ -12,7 +12,7 @@ def c(t,p,s,y,col,sw=5):
     d.text(((W-f.getlength(t))/2,y),t,font=f,fill=col,stroke_width=sw,stroke_fill=(0,0,0))
 c('ЖАҢА ЖЫЛҒА',B,110,110,GOLD); c('САЛЮТТАР',B,140,240,WH)
 c('Ақтауда салюттің түр-түрі бар!',BD,60,420,WH,4)
-c('Жаңа жыл түнін жарқыратыңыз',BD,52,510,GOLD,3)
+c('Жаңа жыл · Той · Туған күн',BD,56,510,GOLD,3)
 d.rounded_rectangle([150,620,W-150,770],radius=30,fill=(220,30,60))
 f=ImageFont.truetype(B,84); t='ЖЕТКІЗУ ТЕГІН'; d.text(((W-f.getlength(t))/2,648),t,font=f,fill=WH)
 im=Image.alpha_composite(im,Image.open('ov/bar.png'))
