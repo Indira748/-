@@ -1,5 +1,6 @@
 #!/bin/bash
 # Usage: ./build.sh <source.mov>   → salut_aktau_reklama.mp4 (1080x1920, 30fps, ~25.5s)
+# Музыка: python3 make_music.py music.wav (немесе дайын salut_music.mp3)
 set -e
 V="$1"
 ZP="zoompan=z='1+0.0016*on':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=60:s=1080x1920:fps=30"
@@ -9,7 +10,7 @@ ffmpeg -y -v error -stats \
  -loop 1 -t 2 -i src/photo1.jpg -loop 1 -t 2 -i src/photo2.jpg -loop 1 -t 2 -i src/photo3.jpg -loop 1 -t 2 -i src/photo4.jpg \
  -loop 1 -t 3.5 -i src/endbg.jpg \
  $(ov t1 3.5) $(ov t2 4) $(ov t3 3.5) $(ov t4 3) $(ov p1 2) $(ov p2 2) $(ov p3 2) $(ov p4 2) $(ov bar 22) $(ov end 3.5) \
- -f lavfi -t 25.5 -i anullsrc=r=48000:cl=stereo \
+ -i salut_music.mp3 \
  -filter_complex "
  [0:v]fps=30,scale=1080:1920,setsar=1,eq=saturation=1.2:contrast=1.05,format=yuv420p[v0];
  [1:v]scale=2160:3840,$ZP,trim=duration=2,format=yuv420p[v1];
