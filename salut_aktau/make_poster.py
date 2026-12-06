@@ -13,7 +13,10 @@ def c(t,p,s,y,col,sw=5):
 c('ЖАҢА ЖЫЛҒА',B,110,110,GOLD); c('САЛЮТТАР',B,140,240,WH)
 c('Ақтауда салюттің түр-түрі бар!',BD,60,420,WH,4)
 c('Жаңа жыл · Той · Туған күн',BD,56,510,GOLD,3)
-d.rounded_rectangle([150,620,W-150,770],radius=30,fill=(220,30,60))
-f=ImageFont.truetype(B,84); t='ЖЕТКІЗУ ТЕГІН'; d.text(((W-f.getlength(t))/2,648),t,font=f,fill=WH)
+d.rounded_rectangle([110,620,W-110,770],radius=30,fill=(220,30,60))
+t='400 – 18 000 теңге'; s=84
+f=ImageFont.truetype(B,s)
+while f.getlength(t)>W-300: s-=2; f=ImageFont.truetype(B,s)
+d.text(((W-f.getlength(t))/2,695-(f.getbbox(t)[1]+f.getbbox(t)[3])/2),t,font=f,fill=WH)
 im=Image.alpha_composite(im,Image.open('ov/bar.png'))
 im.convert('RGB').save('salut_aktau_poster.jpg',quality=92)
