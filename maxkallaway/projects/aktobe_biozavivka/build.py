@@ -75,7 +75,8 @@ chords = [[60, 64, 67, 72], [55, 59, 62, 67], [57, 60, 64, 69], [53, 57, 60, 65]
 roots = [36, 43, 45, 41]
 melody = [72, 74, 76, 79, 76, 74, 72, 74, 71, 72, 74, 76, 72, 0, 69, 72]
 bars = int(DUR / (4 * beat)) + 1
-for b in range(bars):
+EXT = os.environ.get('MUSIC')  # сыртқы трек берілсе, синт-музыка орнына соны қосамыз
+for b in (range(0) if EXT else range(bars)):
     t0 = b * 4 * beat; c = chords[b % 4]
     for q in range(4):
         tq = t0 + q * beat
@@ -98,8 +99,15 @@ ding = sum(np.sin(2 * np.pi * f * tt(.9)) * a for f, a in ((1568, 1), (2093, .6)
 add(ding, 14.35, 0.25); add(ding, 21.0, 0.18)
 pop = np.sin(2 * np.pi * np.cumsum(500 + 900 * tt(.08) / .08) / SR) * env(int(SR * .08), .001, .03)
 for c in C: add(pop, c[1], 0.22)
+if EXT:
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-ss', os.environ.get('MUSIC_START', '0'), '-t', str(DUR), '-i', EXT,
+                          '-ac', '1', '-ar', str(SR), '-f', 's16le', '-'], capture_output=True, check=True).stdout
+    m = np.frombuffer(raw, np.int16).astype(float) / 32768
+    m = m / (np.abs(m).max() + 1e-9) * 0.8
+    m[:int(SR * .3)] *= np.linspace(0, 1, int(SR * .3))
+    out[:len(m)] += m
 out[-SR:] *= np.linspace(1, 0, SR)
-out = np.tanh(out * 1.6) * 0.85
+out = np.tanh(out * (1.1 if EXT else 1.6)) * 0.9
 pcm = (np.repeat(out[:, None], 2, 1) * 32767).astype(np.int16)
 with wave.open(f'{S}/music.wav', 'wb') as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())
@@ -128,6 +136,6 @@ for k, (png, st, en, y, an) in enumerate(C):
 fc += f'[{prev}]fade=in:st=0:d=0.15,format=yuv420p[vout]'
 args += ['-filter_complex', fc, '-map', '[vout]', '-map', f'{5+len(C)}:a', '-c:v', 'libx264', '-preset', 'medium',
          '-crf', '21', '-profile:v', 'high', '-r', '30', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart',
-         f'{S}/aktobe_biozavivka_12990.mp4']
+         f'{S}/' + os.environ.get('OUTNAME', 'aktobe_biozavivka_12990.mp4')]
 subprocess.run(args, check=True)
 print('done')
