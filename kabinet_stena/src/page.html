@@ -1,0 +1,24 @@
+<style>body{margin:0}</style><script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';import{GLTFLoader}from'three/addons/loaders/GLTFLoader.js';import{RoomEnvironment}from'three/addons/environments/RoomEnvironment.js';
+const W=1600,H=1200,tl=new THREE.TextureLoader(),gl=new GLTFLoader();
+const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setSize(W,H);R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.NeutralToneMapping;document.body.append(R.domElement);
+const pm=new THREE.PMREMGenerator(R),env=pm.fromScene(new RoomEnvironment(),.04).texture;
+const tex=async(n,rx,ry)=>{const o={};for(const[k,m]of[['d','map'],['n','normalMap'],['r','roughnessMap']]){try{const t=await tl.loadAsync(`as/t_${n}_${k}.jpg`);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);t.anisotropy=8;if(k=='d')t.colorSpace=THREE.SRGBColorSpace;o[m]=t}catch(e){}}return o};
+window.info={};
+window.shot=async c=>{
+ const S=new THREE.Scene();S.environment=env;S.environmentIntensity=c.env??.45;R.toneMappingExposure=c.exp??1;
+ const w=await tex(c.wall,c.wr?.[0]??3,c.wr?.[1]??1.6);const wm=new THREE.MeshStandardMaterial({...w,color:c.wc??'#fff'});if(c.flat)wm.map=null;
+ const wall=new THREE.Mesh(new THREE.PlaneGeometry(9,3.4),wm);wall.position.y=1.7;wall.receiveShadow=true;S.add(wall);
+ const f=await tex(c.floor??'herringbone_parquet',5,4);const fl=new THREE.Mesh(new THREE.PlaneGeometry(9,7),new THREE.MeshStandardMaterial(f));fl.rotation.x=-Math.PI/2;fl.position.z=3.5;fl.receiveShadow=true;S.add(fl);
+ const sk=new THREE.Mesh(new THREE.BoxGeometry(9,.1,.03),new THREE.MeshStandardMaterial({color:c.sk??'#f4f2ee'}));sk.position.set(0,.05,.015);sk.castShadow=sk.receiveShadow=true;S.add(sk);
+ const img=await createImageBitmap(await(await fetch(c.art)).blob()),t=new THREE.Texture(await tl.loadAsync(c.art).then(x=>x.image));t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=16;t.generateMipmaps=true;t.needsUpdate=true;
+ const aw=c.aw??3.9,ah=aw*img.height/img.width,n=c.depth?14:1;
+ for(let i=0;i<n;i++){const last=i==n-1;const m=c.neon?new THREE.MeshBasicMaterial({map:t,transparent:true,toneMapped:false}):new THREE.MeshStandardMaterial({map:t,color:last?'#fff':'#999',roughness:c.metal?.38:.85,envMapIntensity:c.metal?1.2:.5,metalness:c.metal??0,transparent:!c.depth,alphaTest:c.depth?.5:.01});
+  const p=new THREE.Mesh(new THREE.PlaneGeometry(aw,ah),m);p.position.set(0,c.ay??1.86,.006+(c.depth?i*c.depth/n+.012:0));p.castShadow=!!c.depth;if(c.depth)p.customDepthMaterial=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,map:t,alphaTest:.5});p.receiveShadow=!c.neon;S.add(p)}
+ for(const[n,x,z,ry,s,y]of c.items){const g=(await gl.loadAsync(`as/${n}/${n}.gltf`)).scene;g.traverse(o=>{if(o.isMesh)o.castShadow=o.receiveShadow=true});g.scale.setScalar(s??1);g.rotation.y=ry??0;const b=new THREE.Box3().setFromObject(g);info[n]=b.getSize(new THREE.Vector3()).toArray().map(v=>+v.toFixed(2));g.position.set(x,(y??0)-b.min.y,z);S.add(g)}
+ const k=new THREE.DirectionalLight(c.kc??'#fff3e2',c.key??2.2);k.position.set(-3.2,5,4.6);k.target.position.set(0,1,0);S.add(k,k.target);k.castShadow=true;k.shadow.mapSize.set(4096,4096);Object.assign(k.shadow.camera,{left:-5,right:5,top:4,bottom:-4,far:16});k.shadow.radius=5;k.shadow.bias=-.0004;k.shadow.normalBias=.02;
+ for(const[x,y,z,col,i,d]of c.pts??[]){const p=new THREE.PointLight(col,i,d??0,2);p.position.set(x,y,z);S.add(p)}
+ const C=new THREE.PerspectiveCamera(36,W/H,.1,50);C.position.set(c.cx??.35,1.5,5.75);C.lookAt(0,1.33,0);R.render(S,C);R.render(S,C);return info};
+window.ok=1;
+</script>
