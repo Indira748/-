@@ -7,7 +7,7 @@ const pm=new THREE.PMREMGenerator(R),env=pm.fromScene(new RoomEnvironment(),.04)
 const tex=async(n,rx,ry)=>{const o={};for(const[k,m]of[['d','map'],['n','normalMap'],['r','roughnessMap']]){try{const t=await tl.loadAsync(`as/t_${n}_${k}.jpg`);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);t.anisotropy=8;if(k=='d')t.colorSpace=THREE.SRGBColorSpace;o[m]=t}catch(e){}}return o};
 window.info={};
 window.shot=async c=>{
- const S=new THREE.Scene();S.environment=env;S.environmentIntensity=c.env??.45;R.toneMappingExposure=c.exp??1;
+ const w0=c.v?1080:1600,h0=c.v?1920:1200;R.setSize(w0,h0);const S=new THREE.Scene();S.environment=env;S.environmentIntensity=c.env??.45;R.toneMappingExposure=c.exp??1;
  const w=await tex(c.wall,c.wr?.[0]??3,c.wr?.[1]??1.6);const wm=new THREE.MeshStandardMaterial({...w,color:c.wc??'#fff'});if(c.flat)wm.map=null;
  const wall=new THREE.Mesh(new THREE.PlaneGeometry(9,3.4),wm);wall.position.y=1.7;wall.receiveShadow=true;S.add(wall);
  const f=await tex(c.floor??'herringbone_parquet',5,4);const fl=new THREE.Mesh(new THREE.PlaneGeometry(9,7),new THREE.MeshStandardMaterial(f));fl.rotation.x=-Math.PI/2;fl.position.z=3.5;fl.receiveShadow=true;S.add(fl);
@@ -15,10 +15,14 @@ window.shot=async c=>{
  const img=await createImageBitmap(await(await fetch(c.art)).blob()),t=new THREE.Texture(await tl.loadAsync(c.art).then(x=>x.image));t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=16;t.generateMipmaps=true;t.needsUpdate=true;
  const aw=c.aw??3.9,ah=aw*img.height/img.width,n=c.depth?14:1;
  for(let i=0;i<n;i++){const last=i==n-1;const m=c.neon?new THREE.MeshBasicMaterial({map:t,transparent:true,toneMapped:false}):new THREE.MeshStandardMaterial({map:t,color:last?'#fff':'#999',roughness:c.metal?.38:.85,envMapIntensity:c.metal?1.2:.5,metalness:c.metal??0,transparent:!c.depth,alphaTest:c.depth?.5:.01});
-  const p=new THREE.Mesh(new THREE.PlaneGeometry(aw,ah),m);p.position.set(0,c.ay??1.86,.006+(c.depth?i*c.depth/n+.012:0));p.castShadow=!!c.depth;if(c.depth)p.customDepthMaterial=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,map:t,alphaTest:.5});p.receiveShadow=!c.neon;S.add(p)}
+  const p=new THREE.Mesh(new THREE.PlaneGeometry(aw,ah),m);p.position.set(c.ax??0,c.ay??1.86,(c.lift??0)+.006+(c.depth?i*c.depth/n+.012:0));p.castShadow=!!c.depth;if(c.depth)p.customDepthMaterial=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,map:t,alphaTest:.5});p.receiveShadow=!c.neon;S.add(p)}
  for(const[n,x,z,ry,s,y]of c.items){const g=(await gl.loadAsync(`as/${n}/${n}.gltf`)).scene;g.traverse(o=>{if(o.isMesh)o.castShadow=o.receiveShadow=true});g.scale.setScalar(s??1);g.rotation.y=ry??0;const b=new THREE.Box3().setFromObject(g);info[n]=b.getSize(new THREE.Vector3()).toArray().map(v=>+v.toFixed(2));g.position.set(x,(y??0)-b.min.y,z);S.add(g)}
+ if(c.slats){const[x0,x1,y0,y1,col]=c.slats,wt=await tex('wood_floor',.05,1);const sm=new THREE.MeshStandardMaterial({map:wt.map,color:col,roughness:.8}),bk=new THREE.Mesh(new THREE.PlaneGeometry(x1-x0,y1-y0),new THREE.MeshStandardMaterial({color:'#15110e',roughness:1}));bk.position.set((x0+x1)/2,(y0+y1)/2,.004);bk.receiveShadow=true;S.add(bk);
+  for(let x=x0+.02;x<x1;x+=.052){const b=new THREE.Mesh(new THREE.BoxGeometry(.03,y1-y0,.028),sm);b.position.set(x,(y0+y1)/2,.018);b.castShadow=b.receiveShadow=true;S.add(b)}}
+ if(c.halo){const h=new THREE.Mesh(new THREE.PlaneGeometry(aw,ah),new THREE.MeshBasicMaterial({map:await tl.loadAsync(c.halo),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));h.position.set(c.ax??0,c.ay,.04);S.add(h)}
+ for(const[x,y,sx,sy,col]of c.led??[]){const m=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,.012),new THREE.MeshBasicMaterial({color:col,toneMapped:false}));m.position.set(x,y,.03);S.add(m)}
  const k=new THREE.DirectionalLight(c.kc??'#fff3e2',c.key??2.2);k.position.set(-3.2,5,4.6);k.target.position.set(0,1,0);S.add(k,k.target);k.castShadow=true;k.shadow.mapSize.set(4096,4096);Object.assign(k.shadow.camera,{left:-5,right:5,top:4,bottom:-4,far:16});k.shadow.radius=5;k.shadow.bias=-.0004;k.shadow.normalBias=.02;
  for(const[x,y,z,col,i,d]of c.pts??[]){const p=new THREE.PointLight(col,i,d??0,2);p.position.set(x,y,z);S.add(p)}
- const C=new THREE.PerspectiveCamera(36,W/H,.1,50);C.position.set(c.cx??.35,1.5,5.75);C.lookAt(0,1.33,0);R.render(S,C);R.render(S,C);return info};
+ const C=new THREE.PerspectiveCamera(c.v?37:36,w0/h0,.1,50);if(c.v){C.position.set(.12,1.4,4.3);C.lookAt(0,1.34,0)}else{C.position.set(c.cx??.35,1.5,5.75);C.lookAt(0,1.33,0)};R.render(S,C);R.render(S,C);return info};
 window.ok=1;
 </script>
