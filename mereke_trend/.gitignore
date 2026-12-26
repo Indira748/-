@@ -1,0 +1,11 @@
+f/
+a/
+m/
+s/
+*.npy
+*.wav
+*.mp4
+*.jpg
+l.txt
+__pycache__/
+n/
