@@ -42,7 +42,7 @@ def armmask(i):
     if i>199: m=warp(m,TW[i]@np.linalg.inv(TW[199]))
     return m
 PAT=[(-90,1720),(110,1690),(200,1695),(230,1500),(640,1500),(650,1378),(700,1328),(790,1292),(842,1282),(835,1228),(858,1212),(878,1140),(930,1100),(962,1112),(985,1115),(1028,1175),(1036,1215),(1062,1250),(1082,1300),(1190,1300),(1190,1990),(-90,1990)]
-MSK=F32([[365,752],(325,830),(325,870),(370,905),(425,930),(530,880),(470,752)])
+MSK=F32([[365,752],(325,830),(325,870),(370,905),(425,930),(531,880),(478,748)])
 TD=np.load('T_D.npy') if os.path.exists('T_D.npy') else None
 def alpha(i):
     a=cv2.resize(cv2.imread(f'a6/{i+1:04d}.png',0),(W,H)).astype(F32)/255
@@ -132,22 +132,25 @@ def cold(F,L,i,t):
     p=TD[i]@[455,900,1];u=(t%1.1)/1.1;q=fbm(33,120,90,4) if 'q' not in HZ else HZ['q'];HZ['q']=q   # дем буы
     br=ss(q*g(p[0]+30+90*u,p[1]+30-70*u,60+110*u,45+80*u),.10,.62)*.62*math.sin(math.pi*u)**.7;im=im*N(1-br)+c(.97,.93,.89)*N(br)
     im=dust(im,t+2,150,-70,170,2.6,c(1,.98,.96),.62,.9);return dust(im,t+5,16,-120,260,11,c(1,.97,.94),.30,5)
-ZB=None
 def zombie(F,L,i,t):
-    global ZB
-    if ZB is None: ZB=(blur(png('znear')[1][...,0],4.2),blur(png('zfar')[1][...,0],9))
-    al=alpha(i);T=TW[i];wm=winmask(i,al);hx,hy=hand(i)
-    sl=max(0,math.sin(t*9))**6   # терезені ұру
-    M=lambda dx,dy,s=1:T@np.array([[s,0,dx+(1-s)*640],[0,s,dy+(1-s)*560],[0,0,1]])
-    a=warp(ZB[0],M(13*math.sin(t*3.1),9*math.sin(t*4.3)-6*sl,1+.035*sl));b=warp(ZB[1],M(-16*math.sin(t*2.2+1),7*math.sin(t*3)))
+    """Терезе сыртында - Night of the Living Dead (1968, қоғамдық игілік) кадрлары"""
+    al=alpha(i);T=TW[i];wm=winmask(i,al);hx,hy=hand(i);j=int(t*30)+1
+    def clip(n,m,s,x,y,x0,x1):
+        z=rd(f'sf/{n}{min(j,m):03d}.jpg',0);h,w=z.shape
+        u=np.arange(w,dtype=F32)/w;e=ss(u,0,.03)*ss(-u,-1,-.97)*(ss(u,.575,.61) if n=='zb' else 1);z=np.clip((z-.045)/.80,0,1)**.80*e
+        z=cv2.warpAffine(z,F32([[s,0,x],[0,s,y]]),(W,H),flags=cv2.INTER_CUBIC);return np.clip(z,0,1)*(X>x0)*(X<x1)
+    sl=max(0,math.sin(t*9))**6
+    z=clip('za',NA,.86,-30-6*sl,190+4*sl,0,832)+clip('zb',NB,.95,296,318,832,W)
+    z=warp(blur(z,1.3),T)
     n=haze(33,330,260,4,1500,H);o=int(t*70);m=n[:,o:o+W]
-    back=c(.40,.40,.33)*N(.35+1.0*m)*N(1-.55*b)*N(1-.90*a)
-    win=back*N(.30+.70*blinds(L))
+    out=c(.075,.072,.055)*N(.4+1.1*m)*N(1-.6*z)+N(z)*c(.62,.74,.66)*.88
+    bl=blinds(L);win=out*N(.34+.70*bl)+c(.020,.019,.015)*N(bl)
     fl=1-.6*(math.sin(t*37)>.80)*(t<.5)
-    im=(N(L)*c(.88,.84,.66)*.55+F*.45)*c(.155,.150,.125);im=im+F*N(blur(wm,60)*(1-wm)*.10)*c(.8,.8,.65)
+    im=(N(L)*c(.88,.84,.66)*.55+F*.45)*c(.150,.145,.120)
     lamp=np.clip(1.0*g(hx,hy,215,160)+.26*g(hx+70,hy-430,230,250)+.07*g(hx+100,hy+100,520,420),0,1)
     led=blur(ss(L,.93,1)*ss(X,840,870)*ss(-Y,-480,-440),1.5)
-    return im*N(1-wm)+win*N(wm)+F*c(.80,.94,1.0)*N(lamp*fl)+N(led*fl)*c(.7,.85,.9)
+    return im*N(1-wm)+win*N(wm)+F*c(.80,.94,1.0)*N(lamp*fl)*N(1-wm)+N(led*fl*(1-wm))*c(.7,.85,.9)
+import glob;NA=len(glob.glob('sf/za*'));NB=len(glob.glob('sf/zb*'))
 RU=None
 def apoc(F,L,i,t):
     global RU
