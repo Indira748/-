@@ -159,23 +159,33 @@ def audio(path):
     t = T(.05); ns = r.normal(size=len(t)); hat = (ns - lp(ns, 7000)) * np.exp(-t * 80)
     def note(f, d, dec): t = T(d); return sum(np.sin(2 * np.pi * f * h * t) / h ** 1.6 for h in range(1, 6)) * np.exp(-t * dec) * np.minimum(t * 200, 1)
     mid = lambda n: 440 * 2 ** ((n - 69) / 12)
-    ch = [(57, 60, 64), (53, 57, 60), (60, 64, 67), (55, 59, 62)]   # Am F C G, 120 bpm
-    for b in range(int(DUR * 2)):
-        q = b * .5; c = ch[(b // 4) % 4]
-        if q < 17.4:
-            add(q, kick, .85); add(q + .25, hat, .22)
-            if b % 2: add(q, clap, .28)
-        for h in range(2): add(q + h * .25, note(mid(c[0] - 24), .24, 6), .24)
-        for h in range(4): add(q + h * .125, note(mid(c[(b * 4 + h) % 3] + 12 * (1 + h % 2)), .3, 11), .10)
-        if b % 4 == 0:
-            for n in c: add(q, note(mid(n), 2, 1.2), .07)
+    # Jingle Bells (J. Pierpont, 1857, қоғамдық игілік), 120 bpm, 1 такт = 2 c; (нота, ұзақтығы бит)
+    def bell(f, d=1.6):
+        t = T(d); return sum(g * np.sin(2 * np.pi * f * k * t) * np.exp(-t * dc) for k, g, dc in ((1, 1, 3), (2, .55, 4.5), (3, .22, 7), (4.2, .16, 11), (5.4, .08, 16))) * np.minimum(t * 400, 1)
+    MEL = [(76,1),(76,1),(76,2), (76,1),(76,1),(76,2), (76,1),(79,1),(72,1.5),(74,.5), (76,4),
+           (77,1),(77,1),(77,1.5),(77,.5), (77,1),(76,1),(76,1),(76,.5),(76,.5), (79,1),(79,1),(77,1),(74,1), (72,2),(79,1),(84,1)]
+    q = 0
+    for n, d in MEL:
+        add(q * .5, bell(mid(n + 12)), .20); add(q * .5, bell(mid(n)), .22); q += d
+    for k, n in enumerate((72, 76, 79, 84, 88, 91)): add(16 + k * .06, bell(mid(n), 2), .16)      # финал
+    CH = [(48, 52, 55)] * 4 + [(53, 57, 60), (48, 52, 55), (55, 59, 65), (48, 52, 55)]
+    t = T(.12); ns = r.normal(size=len(t)); jing = ((ns - lp(ns, 5000)) * .5 + sum(np.sin(2 * np.pi * f * t) for f in (5230, 6410, 7830, 9170)) * .25) * np.exp(-t * 32) * np.minimum(t * 300, 1)
+    for b in range(32):
+        q = b * .5; c = CH[b // 4]
+        add(q, kick, .55)
+        if b % 2: add(q, clap, .18)
+        add(q, note(mid((c[0] if b % 2 == 0 else c[0] + 7) - 12), .45, 4), .26)
+        for n in c: add(q + .25, note(mid(n + 12), .2, 12), .07)
+        for h in range(2): add(q + h * .25, jing, .20 if h == 0 else .12)
+    add(16, kick, .7); add(16, note(mid(36), 1.8, 1.8), .3)
+    for h in range(12): add(16 + h * .125, jing, .15 * (1 - h / 12))
     def boom(g):
         t = T(1.6); n = r.normal(size=len(t)); x = lp(n, 260) * np.exp(-t * 4) * 3.2 + np.sin(2 * np.pi * 42 * t) * np.exp(-t * 6) * .7
         k = r.random(len(t)) > .9985; cr = np.convolve(k * r.normal(size=len(t)), np.exp(-np.arange(500) / 70), 'same') * np.exp(-((t - .5) / .35) ** 2)
         return (x + cr * .5) * g
-    for t0, *_x, k in B: add(t0, boom(k), .42)
+    for t0, *_x, k in B: add(t0, boom(k), .26)
     t = T(.35); wh = r.normal(size=len(t)); wh = (wh - lp(wh, 900)) * (t / .35) ** 3
-    for s in S[1:]: add(s[0] - .35, wh, .16)
+    for s in S[1:]: add(s[0] - .35, wh, .08)
     m = m[:N]; m[-int(.5 * SR):] *= np.linspace(1, 0, int(.5 * SR)); m = np.tanh(m * 1.1); m *= .89 / abs(m).max()
     with wave.open(path, 'wb') as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((m * 32767).astype('<i2').tobytes())
@@ -186,6 +196,9 @@ if __name__ == '__main__':
         for k, t in enumerate(ts): sh.paste(frame(t).resize((360, 640)), (k % 6 * 360, k // 6 * 640))
         sh.save('out/preview.png'); sys.exit()
     audio('out/music.wav')
+    if sys.argv[1:] == ['audio']:   # тек дыбысты ауыстыру
+        sys.exit(subprocess.call('ffmpeg -y -loglevel error -i out/salut_target.mp4 -i out/music.wav -map 0:v -map 1:a -c:v copy -af loudnorm=I=-14:TP=-1.5 '
+            '-ar 48000 -ac 2 -c:a aac -b:a 192k -movflags +faststart -t 18 out/tmp.mp4 && mv out/tmp.mp4 out/salut_target.mp4', shell=True))
     ff = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
         '-i', 'out/music.wav', '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-c:v', 'libx264', '-crf', '19', '-preset', 'medium', '-pix_fmt', 'yuv420p',
         '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-af', 'loudnorm=I=-14:TP=-1.5', '-ar', '48000', '-ac', '2',
