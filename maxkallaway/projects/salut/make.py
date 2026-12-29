@@ -82,6 +82,15 @@ BTN = layer(lambda d: pill(d, 880, 'ТАПСЫРЫС БЕРІҢІЗ', fit('ТА�
 def arrow(d):
     d.line((540, 1000, 540, 1100), fill=WHT, width=16); d.line((496, 1060, 540, 1106, 584, 1060), fill=WHT, width=16, joint='curve')
 ARR = layer(arrow)
+def city(y, size):
+    def f(d):
+        t = 'АҚТАУ'; fo = font(size); w = fo.getlength(t); g = size * .95; x = (W - w - g) / 2; r = size * .30; cx, cy = x + r, y - size * .12
+        d.rounded_rectangle((x - size * .7, y - size * .82, x + g + w + size * .7, y + size * .82), 999, fill=RED)
+        d.polygon([(cx - r * .92, cy + r * .4), (cx + r * .92, cy + r * .4), (cx, y + size * .48)], fill=WHT)   # геобелгі
+        d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=WHT); d.ellipse((cx - r * .4, cy - r * .4, cx + r * .4, cy + r * .4), fill=RED)
+        d.text((x + g, y), t, font=fo, fill=WHT, anchor='lm')
+    return layer(f)
+CITY = {'hook': city(270, 84), 'item': city(196, 56), 'cta': city(310, 92)}   # қала барлық кадрда тұрады
 
 # --- отшашу бөлшектері ---
 rng = np.random.default_rng(7)
@@ -123,6 +132,7 @@ def frame(t):
     if sp is not None: ar = ar + sp * (.8 if i == 0 else .7)
     if i and u < .13: ar = ar + 150 * (1 - u / .13)         # ауысу жарқылы
     im = Image.fromarray(np.clip(ar, 0, 255).astype(np.uint8))
+    C = CITY['item' if name else 'hook' if i == 0 else 'cta']; im.paste(C, (0, 0), C)
     if name:
         for k, (dl, cy) in enumerate(((0, 300), (.1, 436), (.25, 590))): paste(im, L_[i, k].copy(), (u - dl + .04) / .22, cy)
     elif i == 0:
