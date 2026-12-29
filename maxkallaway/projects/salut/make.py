@@ -77,11 +77,13 @@ HK = [(layer(lambda d: centered(d, 420, 'ЖАҢА ЖЫЛДЫ', fit('ЖАҢА Ж�
       (layer(lambda d: centered(d, 770, 'ҚАРСЫ АЛЫҢЫЗ!', fit('ҚАРСЫ АЛЫҢЫЗ!', 150, 960), WHT)), .16, 770)]
 CT = [(layer(lambda d: centered(d, 470, 'ТҮРІ КӨП,', font(150), WHT)), 0, 470),
       (layer(lambda d: centered(d, 640, 'ТАҢДАУ СІЗДЕ!', fit('ТАҢДАУ СІЗДЕ!', 150, 960), YEL)), .25, 640),
-      (layer(lambda d: centered(d, 1190, 'Салютты нұсқаулыққа сай қолданыңыз', font(34, 'Medium'), (225, 225, 230))), .9, 1190)]
+      (layer(lambda d: centered(d, 1244, 'Салютты нұсқаулыққа сай қолданыңыз', font(34, 'Medium'), (225, 225, 230))), .9, 1244)]
 BTN = layer(lambda d: pill(d, 880, 'ТАПСЫРЫС БЕРІҢІЗ', fit('ТАПСЫРЫС БЕРІҢІЗ', 84, 800), RED, WHT, 50, 40))
-def arrow(d):
-    d.line((540, 1000, 540, 1100), fill=WHT, width=16); d.line((496, 1060, 540, 1106, 584, 1060), fill=WHT, width=16, joint='curve')
-ARR = layer(arrow)
+PHONE = open('src/phone.txt').read().strip()   # git-ке кірмейді
+def phone(d):
+    pill(d, 1022, 'WhatsApp', font(50, 'Bold'), (37, 190, 95), WHT, 36, 14)
+    centered(d, 1132, PHONE, fit(PHONE, 130, 960), WHT)
+PH = layer(phone)
 def city(y, size):
     def f(d):
         t = 'АҚТАУ'; fo = font(size); w = fo.getlength(t); g = size * .95; x = (W - w - g) / 2; r = size * .30; cx, cy = x + r, y - size * .12
@@ -139,12 +141,14 @@ def frame(t):
         for L, dl, cy in HK: paste(im, L.copy(), (u - dl + .3) / .25, cy)
     else:
         for L, dl, cy in CT: paste(im, L.copy(), (u - dl + .04) / .25, cy)
+        paste(im, PH.copy(), (u - .3) / .25, 1100)
         if u > .5:
             s = 1 + .035 * max(0, math.sin((u - .5) * 2 * math.pi)); w, h = W / s, H / s
             Lb = BTN.resize((W, H), Image.BILINEAR, box=((W - w) / 2, 880 - 880 / s, (W + w) / 2, 880 - 880 / s + h))
             paste(im, Lb, (u - .5) / .25, 880)
-            o = int(12 * math.sin(u * 2 * math.pi)); im.paste(ARR, (0, o), ARR)
     return im
+
+def raw(k): return frame(k / FPS).tobytes()
 
 def audio(path):
     N = int(DUR * SR); m = np.zeros(N + SR * 3); r = np.random.default_rng(3)
@@ -203,5 +207,7 @@ if __name__ == '__main__':
         '-i', 'out/music.wav', '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-c:v', 'libx264', '-crf', '19', '-preset', 'medium', '-pix_fmt', 'yuv420p',
         '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-af', 'loudnorm=I=-14:TP=-1.5', '-ar', '48000', '-ac', '2',
         '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-shortest', 'out/salut_target.mp4'], stdin=subprocess.PIPE)
-    for k in range(int(DUR * FPS)): ff.stdin.write(frame(k / FPS).tobytes())
+    from multiprocessing import Pool
+    with Pool(4) as pool:
+        for f in pool.imap(raw, range(int(DUR * FPS)), 6): ff.stdin.write(f)
     ff.stdin.close(); sys.exit(ff.wait())
