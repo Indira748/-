@@ -12,7 +12,7 @@ def yellow(h):
     st = h > 1500; im = Image.new('RGB', (W, h), Y); d = ImageDraw.Draw(im); o = 215 if st else 40; g = 1.12 if st else 1
     d.rectangle((0, 0, W, o + 78), fill=INK); mid(d, 540, o + 36, 'АҚТАУ ҚАЛАСЫ', font(52, 'ExtraBold'), Y)
     y = o + 78
-    mid(d, 540, y + 78 * g, 'Жаңа жылға', fit('Жаңа жылға', int(104 * g), 980), INK); mid(d, 540, y + 200 * g, 'салюттер бар!', fit('салюттер бар!', 150, 990), R)
+    mid(d, 540, y + 78 * g, 'Жаңа жылға', fit('Жаңа жылға', int(104 * g), 980), INK); mid(d, 540, y + 200 * g, 'салюттер!', fit('салюттер!', 150, 990), R)
     y += int(290 * g); d.rectangle((0, y, W, y + 104), fill=R); mid(d, 540, y + 52, 'ОПТОМ БАҒАДА  •  АРЗАН БАҒАДА', fit('ОПТОМ БАҒАДА  •  АРЗАН БАҒАДА', 64, 1000, 'ExtraBold'), WHT); y += 104
     end = h - (330 if st else 214); rows = 2; gap = 12; n = list(X.P); ch = (end - y - gap * (rows + 1)) // rows; cw = (W - gap * 4) // 3
     for i, k in enumerate(n):                         # нақты фотолар, рамкасыз
@@ -30,7 +30,7 @@ def night(h):
     im = Image.fromarray((np.asarray(im, np.float32) * .72 * (1 - a) + np.asarray(full, np.float32) * a).astype(np.uint8))
     end = h - (330 if st else 205); e = np.interp(y, [end - 110, end + 10], [0, .93])[:, None, None]; im = Image.fromarray((np.asarray(im, np.float32) * (1 - e)).astype(np.uint8))
     def f(d):
-        pin(d, o, 56, 'Ақтау қаласы'); mid(d, 540, o + 112, 'Жаңа жылға', font(116, 'ExtraBold'), WHT); mid(d, 540, o + 240, 'салюттер бар!', font(128, 'ExtraBold'), WHT); mid(d, 540, o + 366, 'Оптом бағада, арзан бағада', fit('Оптом бағада, арзан бағада', 74, 980, 'Bold'), Y)
+        pin(d, o, 56, 'Ақтау қаласы'); mid(d, 540, o + 112, 'Жаңа жылға', font(116, 'ExtraBold'), WHT); mid(d, 540, o + 240, 'салюттер!', font(128, 'ExtraBold'), WHT); mid(d, 540, o + 366, 'Оптом бағада, арзан бағада', fit('Оптом бағада, арзан бағада', 74, 980, 'Bold'), Y)
         mid(d, 540, end + 34, 'WhatsApp-қа жазыңыз', font(52, 'SemiBold'), WHT); mid(d, 540, end + 118, M.PHONE, font(118, 'ExtraBold'), (70, 225, 125)); mid(d, 540, h - (110 if st else 16), 'Салют кадры: Mário J.R. Matos, CC BY 4.0', font(19, 'Medium'), (150, 150, 150))
     L = text(f).crop((0, 0, W, h)); im.paste(L, (0, 0), L); return im
 A = []

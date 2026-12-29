@@ -20,7 +20,7 @@ def banner(n, top, h, out):
     im = Image.fromarray((np.asarray(im, np.float32) * (1 - sh)).astype(np.uint8)); d = ImageDraw.Draw(im)
     o = 245 if st else 70; k = 1.12 if st else 1
     def head(d):
-        pin(d, o, int(54 * k), 'Ақтау қаласы'); mid(d, 540, o + 108 * k, 'Жаңа жылға', fit('Жаңа жылға', int(112 * k), 980, 'ExtraBold'), WHT); mid(d, 540, o + 228 * k, 'салюттер бар!', fit('салюттер бар!', int(124 * k), 980, 'ExtraBold'), WHT)
+        pin(d, o, int(54 * k), 'Ақтау қаласы'); mid(d, 540, o + 108 * k, 'Жаңа жылға', fit('Жаңа жылға', int(112 * k), 980, 'ExtraBold'), WHT); mid(d, 540, o + 228 * k, 'салюттер!', fit('салюттер!', int(124 * k), 980, 'ExtraBold'), WHT)
     L = text(head); im.paste(L.crop((0, 0, W, h)), (0, 0), L.crop((0, 0, W, h))); d = ImageDraw.Draw(im)
     y0 = o + 372 * k; f = font(62, 'ExtraBold')                          # баға белгілері
     for x0, x1, t, bg, c in ((45, 530, 'Оптом бағада', YEL, DARK), (550, 1035, 'Арзан бағада', RED, WHT)):
