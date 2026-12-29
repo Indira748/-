@@ -23,7 +23,7 @@ def banner(n, top, h, out):
         pin(d, o, int(54 * k), 'Ақтау қаласы'); mid(d, 540, o + 108 * k, 'Жаңа жылға', fit('Жаңа жылға', int(112 * k), 980, 'ExtraBold'), WHT); mid(d, 540, o + 228 * k, 'салюттер бар!', fit('салюттер бар!', int(124 * k), 980, 'ExtraBold'), WHT)
     L = text(head); im.paste(L.crop((0, 0, W, h)), (0, 0), L.crop((0, 0, W, h))); d = ImageDraw.Draw(im)
     y0 = o + 372 * k; f = font(62, 'ExtraBold')                          # баға белгілері
-    for x0, x1, t, bg, c in ((45, 530, 'Оптом бағада', YEL, DARK), (550, 1035, 'Ең арзан баға', RED, WHT)):
+    for x0, x1, t, bg, c in ((45, 530, 'Оптом бағада', YEL, DARK), (550, 1035, 'Арзан бағада', RED, WHT)):
         d.rounded_rectangle((x0, y0 - 56, x1, y0 + 56), 18, fill=bg); mid(d, (x0 + x1) / 2, y0, t, fit(t, 62, x1 - x0 - 44, 'ExtraBold'), c)
     d.rectangle((0, panel, W, h), fill=GRN)
     mid(d, 540, panel + 62, 'WhatsApp-қа жазыңыз', font(60, 'Bold'), WHT); mid(d, 540, panel + 157, M.PHONE, fit(M.PHONE, 124, 980, 'ExtraBold'), WHT)
