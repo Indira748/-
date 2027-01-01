@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Апельсин сұлулық салоны</title>
+<meta name="description" content="Апельсин сұлулық салоны: шаш, маникюр, қас пен кірпік, макияж, күтім. Instagram арқылы жазылу.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Montserrat:wght@800&display=swap">
+<style>
+:root{--or:#ff8a1f;--deep:#4a0d22;--pink:#ffc4d0;--hot:#d81e5b;--wh:#fff;--h:Montserrat,"Arial Black",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;color-scheme:light;background:var(--wh);color:var(--deep);font:17px/1.55 Manrope,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--h);font-weight:800;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,4.8vw,66px)}h2{font-size:clamp(27px,3.2vw,42px)}h3{font-size:21px}
+p{margin:0;max-width:60ch}a{color:inherit}
+.in{width:min(1240px,100% - 40px);margin-inline:auto}
+section{padding-block:clamp(56px,7vw,104px)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+header{position:sticky;top:0;z-index:5;background:var(--or)}
+header .in{display:flex;align-items:center;gap:28px;min-height:72px}
+.logo{font:800 24px var(--h);text-decoration:none;margin-right:auto}
+nav{display:flex;gap:26px}nav a{text-decoration:none;font-weight:600;padding:10px 0}nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.lang{display:flex;border:2px solid var(--deep);border-radius:99px;overflow:hidden}
+.lang button{all:unset;cursor:pointer;font-weight:700;font-size:14px;min-width:46px;min-height:40px;text-align:center}
+.lang button[aria-pressed=true]{background:var(--deep);color:#fff}
+.lang button:focus-visible{outline:3px solid #fff;outline-offset:-5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:10px 28px;border:2px solid var(--deep);border-radius:99px;background:var(--deep);color:#fff;font:700 17px Manrope,Arial,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#6b1735}.btn.line{background:none;color:var(--deep)}.btn.line:hover{background:#ffffff55}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.hero{background:var(--or);padding:0;overflow:hidden}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;align-items:center;min-height:min(720px,calc(100vh - 72px))}
+.hero .txt{display:grid;gap:26px;padding-block:48px}.hero p{font-size:20px;max-width:36ch}
+.hero svg{display:block;width:118%;margin-bottom:-4%}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px;margin-bottom:40px}
+.cats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.cat{grid-column:span 2;border-radius:28px;padding:28px;background:#fff0e0}
+.cat:nth-child(-n+2){grid-column:span 3}.cat:nth-child(1){background:var(--pink)}.cat:nth-child(2){background:#ffd2a1}.cat:nth-child(4){background:#ffe3e8}
+.cat h3{margin-bottom:18px}.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{cursor:pointer;position:relative}.chip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.chip span{display:flex;align-items:center;min-height:44px;padding:6px 17px;border-radius:99px;background:#fff;font-weight:600;font-size:16px;line-height:1.25}
+.chip:hover span{box-shadow:inset 0 0 0 2px var(--deep)}
+.chip input:checked+span{background:var(--deep);color:#fff}.chip input:focus-visible+span{outline:3px solid var(--hot);outline-offset:2px}
+.note{font-size:15px;margin-top:20px}
+.work{background:var(--pink)}.work .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.work .d{display:grid;gap:24px;justify-items:start}.work svg{width:100%;display:block}
+.book{background:var(--deep);color:#fff}.book .in{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:start}
+.book ol{margin:32px 0 0;padding-left:1.3em;display:grid;gap:16px;font-size:18px}.book li::marker{color:var(--or);font-weight:700}
+form{background:#fff;color:var(--deep);border-radius:32px;padding:clamp(22px,3vw,40px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+form>*{grid-column:1/-1}form>.half{grid-column:span 1}
+label.f{display:grid;gap:6px;font-weight:700;font-size:15px}
+.f input,.f select,.f textarea{width:100%;min-height:50px;padding:10px 14px;border:2px solid #c9a5b0;border-radius:14px;background:#fff;color:var(--deep);font:400 16px Manrope,Arial,sans-serif}
+#sel{background:#fff0e0;border-radius:14px;padding:12px 16px;font-size:16px}
+#done{display:grid;gap:14px}#done[hidden]{display:none}#done textarea{min-height:170px;resize:vertical}
+footer{background:var(--or);padding-block:48px}footer .in{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+footer a{font-weight:700;overflow-wrap:anywhere}footer dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 16px}footer dt{font-weight:700}footer dd{margin:0}footer dl:empty{display:none}
+@media(max-width:900px){nav{display:none}.cat,.cat:nth-child(-n+2){grid-column:span 3}.cat:last-child{grid-column:1/-1}}
+@media(max-width:720px){.hero .in,.work .in,.book .in{grid-template-columns:minmax(0,1fr)}.hero .txt{padding:36px 0 0}.hero svg{width:100%;margin:0}.cat,.cat:nth-child(-n+2){grid-column:1/-1}form>.half{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header><div class="in"><a class="logo" href="#top">Апельсин</a>
+<nav><a href="#services" data-t="n1">Қызметтер</a><a href="#works" data-t="n2">Жұмыстар</a><a href="#book" data-t="n3">Жазылу</a></nav>
+<div class="lang" role="group" aria-label="Тіл / Язык"><button type="button" id="kk" aria-pressed="true">Қаз</button><button type="button" id="ru" aria-pressed="false">Рус</button></div></div></header>
+<main id="top">
+<section class="hero"><div class="in"><div class="txt">
+<h1 data-t="h1">Апельсин сұлулық салоны</h1>
+<p data-t="lead">Шаш, тырнақ, қас пен кірпік, макияж және тері күтімі. Қызметті таңдап, Instagram арқылы жазылыңыз.</p>
+<div class="acts"><a class="btn" href="#services" data-t="b1">Қызмет таңдау</a><a class="btn line" data-ig data-t="b2">Instagram</a></div></div>
+<svg viewBox="0 0 640 620" role="img" aria-label="Апельсин, тарақ және лак"><defs>
+<linearGradient id="pl" x1="0" x2="1"><stop stop-color="#ffb04a"/><stop offset="1" stop-color="#f2600c"/></linearGradient>
+<linearGradient id="bt" x1="0" x2="1"><stop stop-color="#f0437b"/><stop offset="1" stop-color="#b80f48"/></linearGradient></defs>
+<circle cx="350" cy="290" r="278" fill="#ffb25c"/>
+<ellipse cx="345" cy="560" rx="270" ry="26" fill="#d95f08" opacity=".55"/>
+<path d="M150 330C60 390 60 470 140 470S210 540 120 560" fill="none" stroke="#d9530a" stroke-width="50" stroke-linecap="round"/>
+<path d="M150 322C60 382 60 462 140 462S210 532 120 552" fill="none" stroke="url(#pl)" stroke-width="42" stroke-linecap="round"/>
+<path d="M140 322C52 380 56 448 138 450S200 520 118 540" fill="none" stroke="#ffe0b0" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+<circle cx="330" cy="330" r="222" fill="#e8590a"/><circle cx="324" cy="322" r="218" fill="#ff7a12"/><circle cx="324" cy="322" r="200" fill="#fff3dc"/>
+<g id="seg"></g><circle cx="324" cy="322" r="13" fill="#fff3dc"/>
+<path d="M400 128C410 50 480 20 560 40 545 110 480 145 400 128Z" fill="#3f8f3a"/><path d="M400 128C450 105 500 75 560 40 545 110 480 145 400 128Z" fill="#2b6f2e"/>
+<g transform="translate(420 300) rotate(14)"><g id="comb"></g></g>
+<g transform="translate(225 395)"><path d="M28 0h54l7 92H21Z" fill="#4a0d22"/><path d="M36 4h11l-3 84H30Z" fill="#8a3552"/><rect x="36" y="90" width="38" height="14" fill="#f3d9c0"/><rect y="102" width="110" height="82" rx="24" fill="url(#bt)"/><rect x="14" y="116" width="11" height="48" rx="5.5" fill="#fff" opacity=".65"/></g>
+</svg></div></section>
+<section id="services"><div class="in"><div class="top"><h2 data-t="h2">Не жасатқыңыз келеді?</h2><p data-t="p2">Бір немесе бірнеше қызметті белгілеңіз, олар жазылу өтініміне қосылады.</p></div>
+<div class="cats" id="cats"></div>
+<p class="note" data-t="nt">Тізім алдын ала жасалған: нақты қызметтер мен бағаны Direct арқылы біліңіз.</p></div></section>
+<section class="work" id="works"><div class="in">
+<svg viewBox="0 0 560 380" role="img" aria-label="Айна мен қайшы"><path d="M0 300h560v80H0Z" fill="#ff8a1f"/><path d="M0 300h560v12H0Z" fill="#d95f08"/>
+<rect x="215" y="270" width="34" height="38" fill="#4a0d22"/><rect x="160" y="298" width="144" height="14" rx="7" fill="#4a0d22"/>
+<circle cx="232" cy="148" r="138" fill="#4a0d22"/><circle cx="232" cy="148" r="122" fill="#fff"/><path d="M146 234A122 122 0 0 1 318 62Z" fill="#ffe9ee"/>
+<path d="M176 268V172C168 92 296 92 288 172V268Z" fill="#b94a0c"/><path d="M215 200h34v50h-34Z" fill="#e9a77f"/><ellipse cx="232" cy="172" rx="35" ry="45" fill="#f6bf98"/><path d="M190 180C184 104 280 104 274 180 266 146 244 138 226 134 214 148 198 150 190 180Z" fill="#d95f08"/>
+<path d="M176 262C190 236 274 236 288 262A122 122 0 0 1 176 262Z" fill="#d81e5b"/><path d="M212 174q8 6 15 0M238 174q8 6 15 0" stroke="#4a0d22" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M222 196q11 9 21 0" stroke="#d81e5b" stroke-width="5" fill="none" stroke-linecap="round"/>
+<g transform="translate(445 180) rotate(18)" fill="none" stroke-linecap="round"><path d="M-30-130 14 40" stroke="#fff" stroke-width="15"/><path d="M30-130-14 40" stroke="#ffeef2" stroke-width="15"/><circle cx="-26" cy="74" r="27" stroke="#d81e5b" stroke-width="14"/><circle cx="26" cy="74" r="27" stroke="#d81e5b" stroke-width="14"/><circle cy="-14" r="7" fill="#4a0d22"/></g></svg>
+<div class="d"><h2 data-t="h3">Жұмыстарымыз Instagram-да</h2><p data-t="p3">Шеберлердің жұмыстарын салон парақшасынан көріңіз. Ұнаған фотоны Direct-ке жіберсеңіз, не қалайтыныңызды түсіндіру оңай болады.</p><a class="btn" data-ig data-t="b3">Парақшаны ашу</a></div></div></section>
+<section class="book" id="book"><div class="in"><div><h2 data-t="h4">Салонға жазылу</h2>
+<ol><li data-t="s1">Қызметті, күнді және ыңғайлы уақытты таңдаңыз.</li><li data-t="s2">Дайын хабарламаны көшіріңіз.</li><li data-t="s3">Instagram Direct-ке қойып жіберіңіз. Бос уақыт пен бағаны салон растайды.</li></ol></div>
+<form id="form"><div id="sel" aria-live="polite"></div>
+<label class="f"><span data-t="f1">Атыңыз</span><input id="name" required autocomplete="given-name" maxlength="60"></label>
+<label class="f half"><span data-t="f2">Күні</span><input id="date" type="date" required></label>
+<label class="f half"><span data-t="f3">Уақыты</span><select id="time"></select></label>
+<label class="f"><span data-t="f4">Қосымша тілек</span><input id="wish" maxlength="200"></label>
+<button class="btn" data-t="b4">Хабарлама дайындау</button>
+<div id="done" hidden><label class="f"><span data-t="f5">Хабарламаңыз</span><textarea id="msg" readonly></textarea></label><div class="acts"><button type="button" class="btn line" id="copy"></button><a class="btn" id="dm" data-t="b5">Direct-ті ашу</a></div><p data-t="p5">Өтінім автоматты жіберілмейді: мәтінді Direct-ке өзіңіз қойыңыз.</p></div>
+</form></div></section></main>
+<footer><div class="in"><a class="logo" href="#top">Апельсин</a><dl id="info"></dl><a data-ig id="iga"></a></div></footer>
+<script>{
+// ─── САЛОН ДЕРЕКТЕРІ: осы жерді толтырыңыз. Бос жол сайтта көрінбейді. ───
+const SALON={instagram:'apelsin_salonkrasoty2',phone:'',address:'',hours:''};
+// Қызметтер: [қазақша, орысша, [[қазақша, орысша], ...]]
+const CATS=[
+['Шаш','Волосы',[['Шаш қию','Стрижка'],['Бояу','Окрашивание'],['Сәндеу','Укладка'],['Кешкі шаш үлгісі','Вечерняя причёска'],['Шаш күтімі','Уход за волосами']]],
+['Тырнақ','Ногти',[['Маникюр','Маникюр'],['Педикюр','Педикюр'],['Гель-лак','Гель-лак'],['Тырнақ ұзарту','Наращивание ногтей'],['Дизайн','Дизайн']]],
+['Қас пен кірпік','Брови и ресницы',[['Қас түзету','Коррекция бровей'],['Қас бояу','Окрашивание бровей'],['Кірпік ұзарту','Наращивание ресниц']]],
+['Макияж','Макияж',[['Күндізгі макияж','Дневной макияж'],['Кешкі макияж','Вечерний макияж'],['Қалыңдық макияжы','Свадебный макияж']]],
+['Тері күтімі','Уход за кожей',[['Бет тазалау','Чистка лица'],['Бет массажы','Массаж лица'],['Маска','Маска']]]];
+const TIMES=[['Таңертең','Утром'],['Түстен кейін','Днём'],['Кешке','Вечером']];
+const RU={n1:'Услуги',n2:'Работы',n3:'Запись',h1:'Салон красоты Апельсин',lead:'Волосы, ногти, брови и ресницы, макияж и уход за кожей. Выберите услугу и запишитесь через Instagram.',b1:'Выбрать услугу',b2:'Instagram',h2:'Что будем делать?',p2:'Отметьте одну или несколько услуг, они попадут в заявку на запись.',nt:'Список предварительный: точные услуги и цены уточняйте в Direct.',h3:'Наши работы в Instagram',p3:'Посмотрите работы мастеров на странице салона. Пришлите понравившееся фото в Direct, так проще объяснить, что вы хотите.',b3:'Открыть страницу',h4:'Запись в салон',s1:'Выберите услугу, день и удобное время.',s2:'Скопируйте готовое сообщение.',s3:'Вставьте его в Instagram Direct и отправьте. Свободное время и цену подтвердит салон.',f1:'Ваше имя',f2:'Дата',f3:'Время',f4:'Пожелания',f5:'Ваше сообщение',b4:'Подготовить сообщение',b5:'Открыть Direct',p5:'Заявка не отправляется автоматически: вставьте текст в Direct сами.'};
+const $=i=>document.getElementById(i),all=q=>document.querySelectorAll(q),KK={};
+all('[data-t]').forEach(e=>KK[e.dataset.t]=e.textContent);
+let L=0;const on=new Set(),t=(a,b)=>L?b:a;
+const P=(r,a)=>`${(324+r*Math.cos(a)).toFixed(1)} ${(322+r*Math.sin(a)).toFixed(1)}`;
+$('seg').innerHTML=Array.from({length:10},(_,i)=>{const a=i*Math.PI/5+.07,b=a+.49,m=(a+b)/2;return `<path d="M${P(26,m)}L${P(178,a)}Q${P(200,m)} ${P(178,b)}Z" fill="${i%2?'#ff9a2b':'#ff8c1a'}" stroke="${i%2?'#ff9a2b':'#ff8c1a'}" stroke-width="12" stroke-linejoin="round"/><path d="M${P(70,m-.06)}L${P(150,m-.13)}M${P(95,m+.07)}L${P(165,m+.12)}" stroke="#ffc46b" stroke-width="5" stroke-linecap="round"/>`}).join('');
+$('comb').innerHTML='<rect x="-4" y="-6" width="44" height="270" rx="16" fill="#2c0513"/>'+Array.from({length:15},(_,i)=>`<rect x="30" y="${10+i*16.2}" width="78" height="8" rx="4" fill="#4a0d22"/>`).join('')+'<rect y="-10" width="40" height="270" rx="16" fill="#6b1735"/><rect x="7" y="6" width="6" height="236" rx="3" fill="#a8526f"/>';
+const picked=()=>[...on].map(k=>{const[c,s]=k.split('-');return CATS[c][2][s][L]});
+const sel=()=>{$('sel').textContent=on.size?t('Таңдалды: ','Выбрано: ')+picked().join(', '):t('Қызмет әлі таңдалмады, жоғарыдағы тізімнен белгілеңіз.','Услуга пока не выбрана, отметьте её в списке выше.')};
+const draw=()=>{
+document.documentElement.lang=t('kk','ru');document.title=t('Апельсин сұлулық салоны','Салон красоты Апельсин');
+all('[data-t]').forEach(e=>e.textContent=(L?RU:KK)[e.dataset.t]);
+$('kk').setAttribute('aria-pressed',!L);$('ru').setAttribute('aria-pressed',!!L);
+$('cats').innerHTML=CATS.map((c,i)=>`<div class="cat"><h3>${c[L]}</h3><div class="chips">${c[2].map((s,j)=>`<label class="chip"><input type="checkbox" id="s${i}-${j}" ${on.has(i+'-'+j)?'checked':''}><span>${s[L]}</span></label>`).join('')}</div></div>`).join('');
+const v=$('time').value||0;$('time').innerHTML=TIMES.map((x,i)=>`<option value="${i}">${x[L]}</option>`).join('');$('time').value=v;
+$('info').replaceChildren(...[[t('Телефон','Телефон'),SALON.phone],[t('Мекенжай','Адрес'),SALON.address],[t('Жұмыс уақыты','Часы работы'),SALON.hours]].filter(x=>x[1]).flatMap(([a,b])=>{const d=document.createElement('dt'),e=document.createElement('dd');d.textContent=a;e.textContent=b;return[d,e]}));
+$('copy').textContent=t('Көшіру','Скопировать');sel();if(!$('done').hidden)make()};
+const make=()=>{const d=$('date').value.split('-').reverse().join('.'),s=picked().join(', ')||t('кеңес керек','нужна консультация'),w=$('wish').value.trim();
+$('msg').value=[t('Сәлеметсіз бе! Жазылғым келеді.','Здравствуйте! Хочу записаться.'),t('Аты: ','Имя: ')+$('name').value.trim(),t('Қызмет: ','Услуга: ')+s,t('Күні: ','Дата: ')+d+', '+TIMES[$('time').value][L].toLowerCase(),w&&t('Тілек: ','Пожелания: ')+w].filter(Boolean).join('\n');$('copy').textContent=t('Көшіру','Скопировать')};
+all('[data-ig]').forEach(a=>{a.href='https://www.instagram.com/'+SALON.instagram+'/';a.target='_blank';a.rel='noopener'});
+$('iga').textContent='@'+SALON.instagram;$('dm').href='https://ig.me/m/'+SALON.instagram;$('dm').target='_blank';$('dm').rel='noopener';
+const n=new Date(),iso=[n.getFullYear(),String(n.getMonth()+1).padStart(2,0),String(n.getDate()).padStart(2,0)].join('-');$('date').min=iso;
+$('kk').onclick=()=>{L=0;draw()};$('ru').onclick=()=>{L=1;draw()};
+$('cats').onchange=e=>{const k=e.target.id.slice(1);e.target.checked?on.add(k):on.delete(k);sel();if(!$('done').hidden)make()};
+$('form').oninput=()=>{if(!$('done').hidden)make()};
+$('form').onsubmit=e=>{e.preventDefault();$('done').hidden=false;make();$('done').scrollIntoView({block:'nearest'})};
+$('copy').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText($('msg').value)}catch{$('msg').select();ok=document.execCommand('copy')}$('copy').textContent=ok?t('Көшірілді','Скопировано'):t('Мәтінді белгілеп көшіріңіз','Выделите и скопируйте')};
+draw();
+}</script></body></html>
